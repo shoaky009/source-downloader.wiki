@@ -72,17 +72,17 @@
 
 |fileSavePathPattern
 |String
-|{name}/{title}/{year}
+|"{name}/{title}/{year}"
 |文件保存路径模板
 
 |filenamePattern
 |String
-|{title} - {episode}
+|"{title} - {episode}"
 |文件名模板
 
 |runAfterCompletion
 |Array<ComponentId>
-|http:message
+|"http:message"
 |完成后运行
 
 |renameTaskInterval
