@@ -151,3 +151,35 @@
 |当文件名模板中没有变量时候的策略,USE_ORIGINAL_FILENAME使用原文件名 USE_PATTERN使用模板 STAY不移动
 
 |===
+
+[source,yaml]
+----
+processors:
+  - name: mikan-bangumi
+    triggers: 
+     - fixed:20min
+     - webhook
+    source: rss:mikan
+    providers:
+      - "mikan"
+    downloader: qbittorrent
+    mover: qbittorrent
+    savePath: /mnt/bangumi
+    options:
+      runAfterCompletion:
+        - touchItemDirectory
+        - http:telegram-message-webhook
+      fileSavePathPattern: "{name}/Season {season}/"
+      filenamePattern: "{nameCn} - S{season}E{episode}"
+      renameTaskInterval: PT2M
+      renameTimesThreshold: 2
+      downloadCategory: Bangumi
+      provideMetadataVariables: false
+      itemExpressionExclusions:
+        - "#title matches '.*720(?!)P.*'"
+        - "#title matches '.*中文配音.*'"
+      itemExpressionInclusions:
+      fileExpressionExclusions:
+      fileExpressionInclusions:
+      parsingFailedStrategy: ANY
+----
